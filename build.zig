@@ -24,7 +24,9 @@ pub fn build(b: *std.Build) void {
             .imports = &.{.{ .name = "ip2location_io", .module = ip2location_io }},
         }),
     });
-    example_step.dependOn(&b.addInstallArtifact(lookup, .{}).step);
+    const install_example = b.addInstallArtifact(lookup, .{});
+    b.getInstallStep().dependOn(&install_example.step);
+    example_step.dependOn(&install_example.step);
 
     // Kept out of `test` so a plain build stays offline.
     const live_step = b.step("live", "Query the real API (needs network)");

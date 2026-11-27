@@ -105,6 +105,8 @@ A lookup returns a `Lookup` whose `value` is an `Answer`. Every member is option
 
 Strings in an `Answer` point into the lookup's arena, so keep the `Lookup` alive while you use them and call `result.deinit()` when done. `result.raw` holds the response body exactly as received.
 
+A `Client` is not thread-safe. Use one client per thread, or serialize access to a shared client with a mutex.
+
 ## More usage examples
 
 ### Request translated location names

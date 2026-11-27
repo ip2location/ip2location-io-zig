@@ -1,6 +1,6 @@
 .{
     .name = .ip2location_io,
-    .version = "1.0.0",
+    .version = "1.0.1",
     .fingerprint = 0x4bce945bb8a37f2b,
     .minimum_zig_version = "0.16.0",
     .paths = .{
